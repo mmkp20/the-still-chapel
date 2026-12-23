@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#211b14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>The Still Chapel</title>
+<meta name="description" content="An online chapel, always open for quiet prayer, hymns and reflection.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233b3024'/%3E%3Cpath d='M32 12v40M18 26h28' stroke='%23e7c58e' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+<div id="previewWarning" class="preview-warning" role="status">You are viewing an inactive preview. To use hymns, prayer and reflection, open the hosted website in Safari or another web browser.</div>
+<div class="sanctuary" id="sanctuary">
+  <div class="scene" aria-label="A woodland chapel filled with warm sunlight" role="img"></div>
+  <div class="shade"></div>
+  <div class="dim-shade"></div>
+  <header class="top">
+    <div class="brand"><span class="brand-cross" aria-hidden="true"></span><div><span class="brand-ko">The Still Chapel</span><span class="brand-en">A PLACE FOR PRAYER</span></div></div>
+    <div class="top-actions">
+      <span class="open-status"><i></i> Always open</span>
+      <button id="light" class="icon-btn" type="button" title="Dim the lights" aria-label="Dim the lights"><span aria-hidden="true">☼</span></button>
+      <button id="fullscreen" class="icon-btn fullscreen" type="button" title="Fullscreen" aria-label="Fullscreen"><span aria-hidden="true">⛶</span></button>
+    </div>
+  </header>
+
+  <main class="experience">
+    <section class="welcome" id="welcome">
+      <div class="small-line"></div>
+      <h1>Be still.<br>Rest in His peace.</h1>
+      <p>Set aside the worries of today<br class="desktop-break"> and spend a quiet moment in God’s presence.</p>
+      <div class="entry-actions">
+        <button type="button" class="primary" id="enterMusic"><span aria-hidden="true">♫</span> Sit with hymns</button>
+        <button type="button" class="secondary" id="enterSilent">Sit in silence</button>
+      </div>
+    </section>
+    <section class="in-seat" id="inSeat" aria-live="polite" hidden>
+      <p>Here and now</p>
+      <h2>It’s okay to simply be here.</h2>
+      <button type="button" class="text-btn" id="leaveSeat">Return to welcome</button>
+    </section>
+  </main>
+
+  <div class="timer-banner" id="timerBanner" hidden>
+    <span class="timer-symbol" aria-hidden="true">◷</span>
+    <span id="timerStatus" aria-live="polite">Praying</span><strong id="clock">00:00</strong>
+    <button id="stopTimer" class="text-btn" type="button">Finish</button>
+  </div>
+
+  <footer class="dock" aria-label="Chapel controls">
+    <div class="player" aria-label="Hymn player">
+      <button id="play" type="button" class="play" aria-label="Play hymn"><span id="playIcon" aria-hidden="true">▶</span></button>
+      <div class="track-info">
+        <label for="track" class="player-label">Hymns <span>·</span> Instrumental</label>
+        <select id="track" aria-label="Select a hymn">
+          <option value="0">Amazing Grace</option>
+          <option value="1">Jesus Loves Me</option>
+        </select>
+        <div class="player-progress"><span id="elapsed">0:00</span><input type="range" id="scrub" min="0" max="1000" value="0" aria-label="Playback position"><span id="duration">–:––</span></div>
+      </div>
+      <div class="sound">
+        <button type="button" class="sound-btn" id="mute" aria-label="Mute">♫</button>
+        <input type="range" id="volume" min="0" max="100" value="55" aria-label="Hymn volume">
+        <span class="phone-volume-note">Use device volume buttons</span>
+      </div>
+    </div>
+    <div class="dock-actions">
+      <button id="prayerButton" class="dock-btn" type="button"><span class="dock-symbol" aria-hidden="true">✝</span><span>Pray</span></button>
+      <button id="meditateButton" class="dock-btn" type="button"><span class="dock-symbol" aria-hidden="true">◷</span><span>Reflect</span></button>
+      <button id="focusButton" class="dock-btn" type="button"><span class="dock-symbol focus-symbol" aria-hidden="true">◎</span><span>Quiet view</span></button>
+    </div>
+  </footer>
+  <button id="exitFocus" type="button" class="focus-exit" hidden>Show controls</button>
+  <audio id="hymn" playsinline preload="none"></audio>
+</div>
+
+<dialog id="prayerDialog" class="panel">
+  <form method="dialog" class="panel-header"><div><p class="eyebrow">Quiet prayer</p><h2>A time to surrender</h2></div><button class="close" aria-label="Close">×</button></form>
+  <p class="prayer-prompt">Tell God what is on your heart, just as it is. It is also okay to sit quietly without saying a word.</p>
+  <label for="prayerText">My private prayer</label>
+  <textarea id="prayerText" rows="4" autocomplete="off" placeholder="Dear God, today my heart is…"></textarea>
+  <p class="privacy">Your prayer is never sent or saved. It disappears when you close this page.</p>
+  <div class="panel-controls"><button id="prayQuiet" class="primary" type="button">Pray quietly</button><button id="clearPrayer" class="text-btn" type="button">Clear prayer</button></div>
+</dialog>
+
+<dialog id="meditateDialog" class="panel">
+  <form method="dialog" class="panel-header"><div><p class="eyebrow">Reflection time</p><h2>Slow down and be still</h2></div><button class="close" aria-label="Close">×</button></form>
+  <div class="reflection"><p>Lay down what weighs on your heart for a moment, and reflect on God who offers you rest.</p><span>A reflection on Matthew 11:28</span></div>
+  <p class="panel-label">How long would you like to stay?</p>
+  <div class="time-choices" role="group" aria-label="Choose reflection duration">
+    <button data-time="5" aria-pressed="false" type="button">5 min</button><button data-time="10" aria-pressed="true" type="button">10 min</button><button data-time="20" aria-pressed="false" type="button">20 min</button><button data-time="0" aria-pressed="false" type="button">Untimed</button>
+  </div>
+  <button id="startTimer" type="button" class="primary wide">Begin reflection</button>
+</dialog>
+<div id="notice" role="status" class="notice" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
