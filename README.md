@@ -17,7 +17,7 @@ The project intentionally avoids chat, social feeds, and other distractions. Ins
 - **Always-open virtual chapel:** a quiet sanctuary with warm lighting and woodland views.
 - **Instrumental hymns:** listen to *Amazing Grace* and *Jesus Loves Me*, with playback, track selection, seeking, and mute controls.
 - **Personal prayer:** write, clear, or quietly reflect on a private prayer without submitting it to a server.
-- **Reflection timer:** choose a five-, ten-, or twenty-minute reflection, or stay for an untimed session.
+- **Reflection timer:** choose a five, ten, or twenty minute reflection, or stay for an untimed session.
 - **Quiet View:** hide the interface to enjoy the chapel without distractions.
 - **Responsive design:** layouts adapt to desktop, portrait, and landscape screens.
 - **No accounts or chat:** visitors can enter without signing up or interacting with other users.
